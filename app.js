@@ -22,7 +22,7 @@ multer({ dest: "/tmp/uploads-ca/" });
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:80" }));
+app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
 
 const __filename = fileURLToPath(import.meta.url);
@@ -189,9 +189,10 @@ const upload = multer({
     const extname = filetypes.test(
       path.extname(file.originalname).toLowerCase()
     );
-    if (extname) return cb(null, true);
+    return cb(null, true);
+    // if (extname) return cb(null, true);
 
-    cb(new Error(RESTRICT_FILES));
+    // cb(new Error(RESTRICT_FILES));
   },
 });
 
